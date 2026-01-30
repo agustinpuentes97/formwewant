@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de Comunicación Digital</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Diagnóstico de Comunicación Digital</h1>
+    <p>Evaluá el estado actual de tus canales de comunicación</p>
+  </header>
+
+  <!-- Pantalla de bienvenida -->
+  <div class="screen active" id="welcomeScreen">
+    <div class="welcome-screen">
+      <h2>Bienvenido al Diagnóstico</h2>
+      <p>Respondé este breve cuestionario y obtené una visión clara del estado actual de tu comunicación y los próximos pasos para mejorarla.</p>
+      
+      <div class="info-box">
+        <p><strong>Duración:</strong> 7-10 minutos</p>
+        <p><strong>Resultado:</strong> Análisis inmediato con gráficos y recomendaciones</p>
+        <p><strong>Guardado:</strong> Tus respuestas se guardan automáticamente</p>
+        <p><strong>PDF:</strong> Descargá tu diagnóstico completo al finalizar</p>
+      </div>
+
+      <button class="btn-primary" onclick="startDiagnostic()">Empezar diagnóstico</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de preguntas -->
+  <div class="screen" id="questionScreen">
+    <div class="question-screen">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      
+      <div class="question-number" id="questionNumber"></div>
+      <div class="dimension-label" id="dimensionLabel"></div>
+      <div class="question-text" id="questionText"></div>
+      
+      <div class="options" id="optionsContainer"></div>
+      
+      <div class="open-question" id="openQuestionContainer" style="display: none;">
+        <label id="openQuestionLabel"></label>
+        <span class="optional-label">(Opcional)</span>
+        <textarea id="openQuestionTextarea" placeholder="Escribí tu respuesta aquí..."></textarea>
+      </div>
+
+      <div class="navigation">
+        <button class="btn-secondary" id="prevBtn" onclick="previousQuestion()" style="display: none;">Anterior</button>
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantalla de resultados -->
+  <div class="screen" id="resultsScreen">
+    <div class="results-header">
+      <h2>Tu diagnóstico de comunicación</h2>
+      <p>Este resultado muestra cómo está hoy tu comunicación y dónde conviene enfocar energía para potenciar el crecimiento.</p>
+    </div>
+
+    <div class="score-summary">
+      <h3>Puntaje Global</h3>
+      <div class="score-value" id="globalScore">0</div>
+      <div class="score-label" id="globalStatus"></div>
+    </div>
+
+    <div class="dimensions-grid" id="dimensionsGrid"></div>
+
+    <div class="charts-container">
+      <div class="chart-wrapper">
+        <h3>Gráfico Radar - Vista General</h3>
+        <canvas id="radarChart"></canvas>
+      </div>
+
+      <div class="chart-wrapper">
+        <h3>Gráfico de Barras - Comparación por Dimensión</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <div class="chart-wrapper">
+        <h3>Semáforo Visual - Estado por Dimensión</h3>
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </div>
+
+    <div class="recommendations" id="recommendationsContainer"></div>
+
+    <div class="download-section">
+      <button class="btn-download" onclick="downloadPDF()">Descargar PDF del Diagnóstico</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Diagnóstico desarrollado por wewant
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
